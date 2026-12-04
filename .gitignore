@@ -1,0 +1,7 @@
+# Secrets and temporary generation artifacts
+.env
+.env.*
+*.tmp
+__pycache__/
+.venv/
+xfyun.json

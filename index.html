@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#294c43">
+  <title>居家力量训练手册</title>
+  <meta name="description" content="温和的居家力量训练指南，动作图解、训练记录与历史曲线。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="avatar.js" defer></script>
+  <script src="muscles.js" defer></script>
+  <script src="voice.js" defer></script>
+  <script src="voice-assets.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="pwa.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 280 200" fill="none"><circle cx="170" cy="100" r="76"/><circle cx="170" cy="100" r="58"/><path d="M45 152L240 46M56 172L251 66"/><g transform="translate(170 100) rotate(-30)"><rect x="-64" y="-10" width="128" height="20" rx="8" fill="#a7c9aa"/><rect x="-77" y="-31" width="25" height="62" rx="7" fill="#d7e9c5" stroke="none"/><rect x="52" y="-31" width="25" height="62" rx="7" fill="#d7e9c5" stroke="none"/><rect x="-52" y="-23" width="14" height="46" rx="4" fill="#9bc5a2" stroke="none"/><rect x="38" y="-23" width="14" height="46" rx="4" fill="#9bc5a2" stroke="none"/></g></svg></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow"><span class="hero-dot"></span> 温和起步 · 稳步进阶</p>
+      <h1>居家力量训练手册</h1>
+      <p class="subtitle">哑铃与徒手训练 · 保护颈腰椎和膝盖 · 每次约 20–30 分钟</p>
+      <div class="hero-tags"><span>2 套全身训练</span><span>每套 5 个主要动作</span><span>轻负荷入门</span></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside class="notice" aria-label="训练前提醒">
+      <div class="notice-icon" aria-hidden="true">!</div>
+      <div><strong>安全第一</strong><p>仅适用于症状稳定、已确认适合轻负荷抗阻训练的阶段。曾有神经症状者，开始训练前请完成医疗评估；如麻木、放射痛或关节疼痛加重，请停止训练。</p></div>
+      <a href="#safety">查看安全提示 ↓</a>
+    </aside>
+    <section class="pwa-panel" id="pwa-panel" aria-label="手机安装与离线使用" hidden>
+      <div class="pwa-line">
+        <div><strong id="pwa-heading">手机使用</strong><p id="pwa-status" role="status">首次联网加载后可离线使用。</p></div>
+        <div class="pwa-actions">
+          <button type="button" class="pwa-button" id="pwa-install">添加到桌面</button>
+          <button type="button" class="pwa-button" id="pwa-update" hidden>更新新版</button>
+        </div>
+      </div>
+      <p class="pwa-help" id="pwa-help" hidden>打开浏览器右上角菜单，选择「添加到主屏幕」或「安装应用」，然后确认。</p>
+    </section>
+    <nav class="tabs" id="tabs" aria-label="选择训练方案">
+      <button type="button" data-plan="0" aria-pressed="true"><span class="tab-letter">A</span><span><strong>训练 A</strong><small>下肢力量与上半身 · 5 个动作</small></span><span class="tab-arrow" aria-hidden="true">›</span></button>
+      <button type="button" data-plan="1" aria-pressed="false"><span class="tab-letter">B</span><span><strong>训练 B</strong><small>髋部、核心与上半身 · 5 个动作</small></span><span class="tab-arrow" aria-hidden="true">›</span></button>
+    </nav>
+    <div class="section-head">
+      <div><h2 id="plan-title">训练 A</h2><p class="muted" id="plan-subtitle">下肢力量与上半身 · 按自己的节奏训练</p></div>
+      <span class="progress-pill" id="progress" aria-live="polite"></span>
+    </div>
+    <div class="layout">
+      <section class="panel list-panel" aria-label="动作列表">
+        <div class="list-heading"><strong>训练动作</strong><span id="action-count" class="muted"></span></div>
+        <div id="exercise-list"></div>
+        <div class="list-tip">每周两次 A/B 交替，不限定星期。先做 1 组，稳定后逐渐到 2 组；两次力量训练间至少休息一天。</div>
+        <details class="auxiliary" id="auxiliary">
+          <summary>热身与备选动作</summary>
+          <p>按需选择，不必全部完成。热身和补充不计进度；坐站或卧推的备选记录可计入相应主练动作。</p>
+          <div id="auxiliary-list"></div>
+        </details>
+      </section>
+      <section class="panel viewer" id="viewer" aria-label="动作示范与记录">
+        <div class="vhead">
+          <div><p class="exercise-index" id="exercise-index"></p><h3 id="exercise-title" tabindex="-1"></h3></div>
+          <span class="muscle" id="muscle"></span>
+        </div>
+        <div class="prescription">
+          <div><span>建议组数</span><strong id="sets"></strong></div>
+          <div><span>次数 / 时长</span><strong id="reps"></strong></div>
+          <div><span>休息</span><strong>60–90秒</strong></div>
+        </div>
+        <div class="exercise-warn" id="exercise-warn" hidden></div>
+        <div class="demo-head">
+          <div class="demo-switch" role="group" aria-label="动作演示模式">
+          <button type="button" id="mode-diagram" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M8.4 6.1c.9.7 2.3.7 3.2 0l2.1 1.7 2.4 3.3-1.6 1.1-2.1-2.3-.5 3.2 1 4.6-2 .3-.9-4-1 4-1.9-.4 1-4.5-.5-3.2-2 2.3-1.7-1.1 2.3-3.3z" fill="currentColor"/><ellipse cx="10" cy="3.7" rx="2.1" ry="2.4" fill="currentColor"/></svg> 人体动画</button>
+          <button type="button" id="mode-real" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2.4" stroke="currentColor" stroke-width="1.5"/><path d="m8 7 5 3-5 3V7Z" fill="currentColor"/></svg> 真人视频</button>
+        </div>
+          <div class="real-toolbar" id="real-toolbar" role="group" aria-label="演示与语音控制">
+            <button type="button" id="real-play" class="icon-btn" aria-label="播放视频" title="播放视频" aria-pressed="false"></button>
+            <button type="button" id="voice-toggle" class="icon-btn" aria-label="中文指导" title="中文指导" aria-pressed="true"></button>
+          </div>
+          <span id="voice-info" class="sr-only" role="status"></span>
+        </div>
+        <div class="stage" id="stage" data-mode="diagram"></div>
+        <div class="demo-controls diagram-controls" id="diagram-controls">
+          <button type="button" id="play" class="outline-btn">暂停动画</button>
+          <button type="button" id="start-pose" class="text-btn">起始</button>
+          <button type="button" id="end-pose" class="text-btn">结束</button>
+        </div>
+        <p class="media-status" id="media-status" aria-live="polite" hidden></p>
+        <section class="muscle-panel" aria-label="发力部位">
+          <div class="muscle-panel-head"><h4>发力肌群</h4><span>正背面位置示意</span></div>
+          <div class="muscle-panel-content">
+            <div id="muscle-illustration" class="muscle-illustration"></div>
+            <div class="muscle-explanation">
+              <div class="muscle-group"><span class="muscle-dot primary-dot"></span><div><small>主要发力</small><strong id="muscle-primary-label"></strong></div></div>
+              <div class="muscle-group" id="muscle-secondary-row"><span class="muscle-dot secondary-dot"></span><div><small>辅助参与</small><strong id="muscle-secondary-label"></strong></div></div>
+              <div class="muscle-feel"><strong>找发力感</strong><p id="muscle-feel"></p></div>
+            </div>
+          </div>
+        </section>
+        <div class="cue" id="cue"></div>
+        <section class="record" aria-label="训练记录">
+          <div class="record-head"><h4 id="record-title">训练记录</h4><span id="latest" class="latest"></span></div>
+          <p class="record-tip" id="record-tip"></p>
+          <form id="record-form">
+            <div class="entry">
+              <label class="field"><input id="record-value" type="number" inputmode="decimal" min="0" required aria-label="训练记录数值" placeholder="输入数值"><span id="unit"></span></label>
+              <button type="submit" class="primary">保存</button>
+            </div>
+            <div class="edit-actions" id="edit-actions" hidden><button type="button" id="cancel-edit" class="text-btn">取消编辑</button><button type="button" id="delete-record" class="danger-btn">删除记录</button></div>
+            <p id="status" class="status" role="status"></p>
+          </form>
+          <details id="history" class="history">
+            <summary>历史曲线 <span id="history-count" class="muted"></span></summary>
+            <div class="history-inner"><p id="history-stat" class="muted"></p><div id="chart" class="chart"></div>
+              <div id="history-table" class="history-table" hidden><table><thead><tr><th scope="col">日期（点击编辑）</th><th scope="col" id="history-unit"></th></tr></thead><tbody id="history-body"></tbody></table></div>
+            </div>
+          </details>
+        </section>
+      </section>
+    </div>
+    <div class="guide" id="safety">
+      <h2>开始前与训练后</h2>
+      <div class="guide-grid">
+        <article class="guide-card"><div class="guide-num">01</div><h3>热身 · 5分钟</h3><p>原地慢走、轻柔活动踝与肩关节，按需要扶稳做短时单腿站立，先轻松尝试第一个动作。不做大幅度绕颈或强力颈腰拉伸。</p></article>
+        <article class="guide-card"><div class="guide-num">02</div><h3>力量 · 轻负荷</h3><p>每个主要动作先做 1 组，稳定后逐渐到 2 组。起步用力程度约 4–5 / 10，耐受后可适当增加，动作慢而稳，不憋气、不练到力竭。</p></article>
+        <article class="guide-card"><div class="guide-num">03</div><h3>放松 · 5分钟</h3><p>慢走、正常呼吸、轻柔活动，观察训练当日和次日的颈、腰与膝关节反应。没有加重才考虑进阶。</p></article>
+        <article class="guide-card"><div class="guide-num">04</div><h3>循序渐进</h3><p>哑铃从每只 0.5–1 kg 起步；如果持续轻松完成、当日及次日无症状加重，可小幅提高次数或阻力，一次只调整一项。</p></article>
+      </div>
+      <details class="safety-details" open>
+        <summary>症状与就医提醒</summary>
+        <div class="risk-row"><span class="risk-dot okay"></span><div><strong>可以继续</strong><p>肌肉轻微疲劳、姿势稳定，原有症状没有加重，次日恢复正常。</p></div></div>
+        <div class="risk-row"><span class="risk-dot caution"></span><div><strong>停止动作并评估</strong><p>手麻、腿麻、放射性疼痛重新出现，或膝盖疼痛、肿胀明显加重。避免负重硬拉、俯身划船、过头推举、深蹲和负重转体作为入门动作。</p></div></div>
+        <div class="risk-row"><span class="risk-dot danger"></span><div><strong>及时紧急就医</strong><p>新出现或迅速加重的肢体无力、步态异常、手部精细动作变差、会阴麻木、大小便功能异常，或严重膝关节肿胀、无法负重。</p></div></div>
+        <p class="references"><a href="https://www.nhs.uk/conditions/slipped-disc/" target="_blank" rel="noopener noreferrer">NHS 椎间盘突出</a> · <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener noreferrer">NHS 膝痛</a> · <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener noreferrer">NHS 居家力量</a></p>
+      </details>
+    </div>
+    <details class="sources-disclosure"><summary>演示素材与参考来源</summary><div id="source-list" class="source-list"></div></details>
+    <footer>训练记录仅保存在当前设备的浏览器中，清除浏览器数据可能导致记录丢失。<br>本指南为一般性运动建议，不替代个体化康复治疗。</footer>
+  </main>
+  <noscript><div class="noscript">此训练手册需要启用 JavaScript 才能查看动作和保存记录。</div></noscript>
+</body>
+</html>

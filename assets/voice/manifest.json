@@ -1,0 +1,74 @@
+{
+  "sit": {
+    "fingerprint": "0ea36ed9936b5e10818737f8e5e598391cca985064a050fad620727056362bba",
+    "text_sha256": "a01c1138c6d2633351f936b3e6f52115f45ceb3fbf82a078267f3206ec7fd8c7",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "bridge": {
+    "fingerprint": "07987d73c484e1d6dd7908b5f0172ef54c85e4a5743a1d76a08a7b27132f9604",
+    "text_sha256": "d1310f935cbd5bf29af7152059746cb265c15c49e96d51a714550ec6f49d1583",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "wall": {
+    "fingerprint": "6fd7ddfbe4f70212122783e32cbd8da9a948c33eaa17663caec91a0a94cf3726",
+    "text_sha256": "48497e79d76679e6d7401e9131bff6d677d55c209711ff6f3bd0401f25d9b95e",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "curl": {
+    "fingerprint": "cccf0f75ab21162434b4ce834116ee7cea314e57d9cdbb82fc9be7ec4c84ee0f",
+    "text_sha256": "b1792c9a17db3404e1badada8b76a8c720bea9aa95836981a7da6e7c58333c72",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "calf": {
+    "fingerprint": "18baea4e4320605022adfd984b8dbb9e315190cb8be06b9d90cce182212ea574",
+    "text_sha256": "55c6471734afb1fc9573ed307b70f7a0ade6b843f345a17272fd7ce0eddafcc4",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "hip": {
+    "fingerprint": "4adf519e950d3967f90160f11e6a4e75c545c968a0d6c34301a471b7ca093833",
+    "text_sha256": "93e24eaa097325c03e366ccafa602bcbb61117866b820533741a890c2a2fcff8",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "knee": {
+    "fingerprint": "de2a551590a3e69572edac77f8c88ecea9911b4dba3f21f8a74ba966e756a91b",
+    "text_sha256": "7abc3bdaa68a982e058bb0150d774923476701adbf62f4288bf36042887afc79",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "row": {
+    "fingerprint": "43a60507093e40877cc6573c89755aaf3f70f4da60f6cbc4108b251e1d796050",
+    "text_sha256": "66e494160e010b5ed585b27d61df2f1a50c37a82bd7aaff4a1fa58bc1ae04bc8",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "press": {
+    "fingerprint": "54cf6faf60e241bc9fca40f732f6b0f311e6d176e6be941ebc72c04786874ec5",
+    "text_sha256": "26f490a2975e884a59c9db8a72acb799c3364271bf997f4e57ff93b36ccf2a9d",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "balance": {
+    "fingerprint": "923f20c129897abe86fc9813bcfd08bd12a4400e02811c6288035663179e2393",
+    "text_sha256": "eaa76eab3dee6ffa9fad8a13c6139107c7fb4f63c6c6809eefc3adf8906c7d87",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "hamCurl": {
+    "fingerprint": "ef7448fff8150ba128f30c7b810bc5934ddd4b1a862d5b4d5550eaa237fd7a0f",
+    "text_sha256": "b4798907c4defde3491986e8290104a8c30f9194142a93b98292c3d3648bc4dd",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  },
+  "heelSlide": {
+    "fingerprint": "6dfe6dc346109e64cfa09761b29fc2556ec4eb135266a23039d128245205de97",
+    "text_sha256": "5f03d256f7d4bcfd45cbcabd229620d8855b08e782c5409ea9346516e9ebb2a6",
+    "voice": "x6_lingxiaoxuan_pro",
+    "speed": 45
+  }
+}
