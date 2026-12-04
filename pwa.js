@@ -8,6 +8,24 @@
   const update=document.getElementById('pwa-update');
   const help=document.getElementById('pwa-help');
   if(!panel||!status||!install||!update||!help)return;
+  // Independent of OS/browser font preferences; keep the choice on this device only.
+  const fontButton=document.getElementById('font-size-toggle');
+  const FONT_PREF='home-fitness-guide.font-scale.v1';
+  let largeText=false;
+  try{largeText=localStorage.getItem(FONT_PREF)==='large';}catch{}
+  function renderFontSize(){
+    document.documentElement.dataset.fontScale=largeText?'large':'standard';
+    if(!fontButton)return;
+    fontButton.textContent=largeText?'标准字':'大字';
+    fontButton.setAttribute('aria-pressed',String(largeText));
+    fontButton.setAttribute('aria-label',largeText?'恢复标准字体':'开启大字模式');
+  }
+  renderFontSize();
+  fontButton?.addEventListener('click',()=>{
+    largeText=!largeText;
+    try{localStorage.setItem(FONT_PREF,largeText?'large':'standard');}catch{}
+    renderFontSize();
+  });
   let prompt=null, registration=null, offlineReady=false, checked=false, updating=false, updateAvailable=false, installedThisSession=false;
   let lastCheck=0;
   const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
