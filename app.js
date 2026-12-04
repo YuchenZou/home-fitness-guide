@@ -339,20 +339,6 @@ function renderTechniqueNote() {
   $('exercise-warn').textContent=note;
   $('exercise-warn').hidden=!note;
 }
-function renderSources() {
-  const container=$('source-list');container.replaceChildren();
-  Object.entries(exercises).forEach(([id,e])=>{
-    const line=document.createElement('div');line.className='source-line';
-    const name=document.createElement('strong');name.textContent=e.name;
-    const links=document.createElement('span');const seen=new Set();
-    function add(url,label){
-      if(!url||seen.has(url))return;
-      seen.add(url);const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);
-    }
-    (demonstrations[id]||[]).forEach(asset=>add(asset.source,asset.credit));
-    add(e.source,'参考教程');line.append(name,links);container.append(line);
-  });
-}
 // 本地训练记录：每动作每个自然日一条，支持点击历史日期编辑及删除。
 function renderRecordForm() {
   const e=exercises[key], input=$('record-value');
@@ -832,5 +818,4 @@ document.addEventListener('visibilitychange',()=>{
   }
 });
 document.querySelectorAll('#tabs button').forEach((b,i)=>b.addEventListener('click',()=>{if(i!==plan)selectPlan(i);}));
-renderSources();
 selectPlan(0);

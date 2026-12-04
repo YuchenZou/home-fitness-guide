@@ -77,7 +77,6 @@ h1{font-size:clamp(29px,4.3vw,46px);line-height:1.26;letter-spacing:-.035em;marg
 .history-table{max-height:225px;overflow:auto;margin-top:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 3px;text-align:left;border-bottom:1px solid #e2e8de}th{position:sticky;top:0;background:#f5f8f3;color:var(--muted);font-weight:650;font-size:12px}th:last-child,td:last-child{text-align:right}
 .history-date{border:0;background:none;color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px;padding:3px 0}
 .guide{margin-top:28px;scroll-margin-top:12px}.guide h2{font-size:21px;margin-bottom:12px}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.guide-card{background:white;border:1px solid var(--line);border-radius:11px;padding:13px}.guide-num{color:var(--accent);font:700 13px/1.5 ui-monospace,monospace;margin-bottom:4px}.guide-card h3{font-size:15px;margin-bottom:5px}.guide-card p{font-size:13px;color:#586b61;line-height:1.65}
-.safety-details{background:white;border:1px solid var(--line);border-radius:11px;margin-top:12px;padding:12px 15px}.safety-details summary{font-weight:700;cursor:pointer;font-size:15px}.risk-row{display:flex;gap:9px;margin-top:10px;align-items:flex-start}.risk-dot{border-radius:50%;width:9px;height:9px;margin-top:9px;flex:none}.okay{background:#5d946c}.caution{background:#c49b42}.danger{background:#bd665a}.risk-row strong{font-size:14px}.risk-row p{font-size:13px;color:#586b61}.references{font-size:12px;color:var(--muted);margin-top:12px}
 footer{text-align:center;padding:23px 0 28px;color:var(--muted);font-size:12px}
 .noscript{padding:20px;text-align:center}
 @media(hover:hover){.exercise-row:not(.active):hover{background:#f4f8f1}.tabs button:not([aria-pressed=true]):hover{background:#f0f5ed}}
@@ -166,13 +165,6 @@ footer{text-align:center;padding:23px 0 28px;color:var(--muted);font-size:12px}
   .muscle-explanation{gap:7px}
   .muscle-feel p{font-size:14px}
 }
-.sources-disclosure{margin:16px 2px 0;color:#708477;font-size:12px}
-.sources-disclosure summary{cursor:pointer;font-weight:600;padding:4px 0}
-.source-list{display:grid;gap:5px;padding:7px 0 3px}
-.source-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px}
-.source-line strong{min-width:108px;color:#577361;font-size:12px}
-.source-line>span{display:flex;flex-wrap:wrap;gap:5px 10px}
-.source-line a{font-size:12px;color:#698574}
 
 /* Collapsed optional/ warm-up actions keep the five main exercises visually focused. */
 .auxiliary{margin-top:13px;border-top:1px solid #e1e9de;padding:12px 0 0}
