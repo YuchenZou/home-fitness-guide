@@ -20,7 +20,7 @@
     update.hidden=!updateAvailable||updating;
     if(updating)status.textContent='正在更新，训练记录会保留…';
     else if(updateAvailable)status.textContent='有新版，重新打开后可更新；也可现在更新。';
-    else if(navigator.onLine===false)status.textContent=offlineReady?'离线模式 · 动画、中文配音和记录可用。':'当前离线，请首次联网完成下载。';
+    else if(navigator.onLine===false)status.textContent=offlineReady?'离线模式 · 动画、中文配音和记录可用。':!checked?'离线模式 · 正在检查本机缓存…':'离线资源尚未完整，请联网后重新打开。';
     else if(offlineReady)status.textContent='离线内容已就绪 · 真人视频需联网。';
     else if(checked)status.textContent='尚未完成离线准备；仍可联网使用。';
     else status.textContent='初次联网准备离线内容，请稍候…';
@@ -76,7 +76,10 @@
     else {updateAvailable=false;verifyOffline(navigator.serviceWorker.controller);}
   });
   render();
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
+  if(navigator.serviceWorker.controller)verifyOffline(navigator.serviceWorker.controller);
+  const acquireRegistration=navigator.onLine===false?navigator.serviceWorker.getRegistration():navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+  acquireRegistration.then(reg=>{
+    if(!reg){checked=true;render();return;}
     registration=reg;
     if(reg.waiting&&navigator.serviceWorker.controller)showUpdate();
     reg.addEventListener('updatefound',()=>{

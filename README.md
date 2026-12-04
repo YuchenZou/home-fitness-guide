@@ -64,7 +64,7 @@
 
 ## 部署
 
-将 HTML、CSS、JavaScript、manifest.webmanifest、sw.js 与 `assets/` 放在静态站点根目录即可使用，例如 GitHub Pages。无需框架、构建命令或后端。GitHub Pages 可将其作为独立网站发布；实际部署地址见发布说明。浏览器数据仅在当前站点和设备保存。
+将 HTML、CSS、JavaScript、manifest.webmanifest、sw.js 与 `assets/` 放在静态站点根目录即可使用，例如 GitHub Pages。无需框架、构建命令或后端。已通过 GitHub Pages 发布：[居家健身手册](https://yuchenzou.github.io/home-fitness-guide/)。浏览器数据仅在当前站点和设备保存。
 
 ## 安卓手机安装与离线使用
 
